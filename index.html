@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+  Spatial Table — coming-soon page. Static: GitHub Pages serves this folder as it is.
+
+  1. Email sign-up is OFF until you give it somewhere to send addresses.
+     Set SIGNUP_ENDPOINT near the bottom of this file to a form endpoint that
+     accepts a POSTed "email" field (Formspree, Buttondown, your own, …).
+     Until then the form stays hidden and the page is a pure teaser.
+  2. Link previews need full addresses. The page lives at
+     https://mike-bundy.github.io/spatial-table/
+     When it moves to its own domain, replace that address everywhere in this
+     file: canonical, og:url, og:image and twitter:image.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Table — Digital patterns, projected onto your cutting table</title>
+<meta name="description" content="Spatial Table lays your DXF and SVG sewing patterns on the real cutting table at full scale with Apple Vision Pro. Coming soon.">
+<link rel="canonical" href="https://mike-bundy.github.io/spatial-table/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+
+<!-- Link previews: Messages, Slack, LinkedIn, Facebook, Discord, WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spatial Table">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://mike-bundy.github.io/spatial-table/">
+<meta property="og:title" content="Spatial Table — Digital patterns, projected onto your cutting table">
+<meta property="og:description" content="Lay out DXF and SVG sewing patterns on the real table at full scale and cut right where the fabric is. Coming soon for Apple Vision Pro.">
+<meta property="og:image" content="https://mike-bundy.github.io/spatial-table/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spatial Table: digital patterns, projected onto your cutting table. Coming soon for Apple Vision Pro. Beside the words, a cutting table with sewing pattern pieces outlined on it in blue.">
+
+<!-- X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spatial Table — Digital patterns, projected onto your cutting table">
+<meta name="twitter:description" content="Lay out DXF and SVG sewing patterns on the real table at full scale and cut right where the fabric is. Coming soon for Apple Vision Pro.">
+<meta name="twitter:image" content="https://mike-bundy.github.io/spatial-table/assets/og-image.png">
+<meta name="twitter:image:alt" content="Spatial Table: digital patterns, projected onto your cutting table. Coming soon for Apple Vision Pro. Beside the words, a cutting table with sewing pattern pieces outlined on it in blue.">
+
+<!-- Tab, bookmark and home-screen icons -->
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="application-name" content="Spatial Table">
+<meta name="apple-mobile-web-app-title" content="Spatial Table">
+
+<link rel="preload" href="assets/fonts/Figtree-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+  @font-face { font-family: "Figtree"; font-weight: 400; font-style: normal; font-display: swap;
+    src: url("assets/fonts/Figtree-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; font-display: swap;
+    src: url("assets/fonts/Figtree-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; font-display: swap;
+    src: url("assets/fonts/Figtree-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 700; font-style: normal; font-display: swap;
+    src: url("assets/fonts/Figtree-Bold.woff2") format("woff2"); }
+
+  /* The brand style sheet's six swatches. */
+  :root {
+    --highlight: #547CEE;
+    --essentialis: #EEF2FE;
+    --title: #000000;
+    --subheader: #3F3F3F;
+    --text: #797979;
+    --divider: #E2E2E2;
+    --ground: #FFFFFF;
+    --gutter: clamp(20px, 5vw, 56px);
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter); }
+  .hl { color: var(--highlight); }
+
+  /* Header */
+  header { padding: 26px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lockup { display: inline-flex; align-items: center; gap: 12px; color: var(--title);
+    font-weight: 600; font-size: 22px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  .lockup img { width: 50px; height: auto; display: block; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    background: var(--essentialis); color: var(--highlight);
+    font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center; gap: clamp(24px, 5vw, 72px);
+    padding: clamp(28px, 6vw, 84px) 0 clamp(48px, 7vw, 96px); }
+  h1 { margin: 0; color: var(--title); font-weight: 700;
+    font-size: clamp(2.2rem, 4.5vw, 3.55rem); line-height: 1.06; letter-spacing: -0.026em;
+    text-wrap: balance; }
+  .lede { margin: 22px 0 0; max-width: 33em; font-size: clamp(1.02rem, 1.5vw, 1.19rem); text-wrap: pretty; }
+  .platform { margin: 30px 0 0; color: var(--subheader); font-weight: 600; font-size: 15px; }
+
+  /* Sign-up (hidden until SIGNUP_ENDPOINT is set) */
+  .notify { margin: 30px 0 0; max-width: 460px; }
+  .notify label { display: block; margin-bottom: 10px; color: var(--subheader); font-weight: 600; font-size: 15px; }
+  .notify .row { display: flex; gap: 10px; }
+  .notify input[type="email"] { flex: 1; min-width: 0; height: 50px; padding: 0 16px;
+    font: inherit; font-size: 16px; color: var(--title); background: var(--ground);
+    border: 1px solid var(--divider); border-radius: 12px; outline: none;
+    transition: border-color .15s, box-shadow .15s; }
+  .notify input[type="email"]::placeholder { color: #a9a9a9; }
+  .notify input[type="email"]:focus-visible { border-color: var(--highlight); box-shadow: 0 0 0 4px var(--essentialis); }
+  .btn { height: 50px; padding: 0 22px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--highlight); color: #fff; font: inherit; font-weight: 600; font-size: 15.5px;
+    white-space: nowrap; transition: filter .15s, transform .05s; }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid var(--essentialis); outline-offset: 2px; }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .notify .status { min-height: 1.5em; margin: 10px 0 0; font-size: 14.5px; }
+  .notify .status[data-state="ok"] { color: var(--highlight); font-weight: 600; }
+  .notify .status[data-state="error"] { color: #D64545; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Illustration: pattern pieces drawing themselves onto the table */
+  .scene { width: 100%; height: auto; display: block; overflow: visible; }
+  .scene .piece { fill: rgba(84, 124, 238, .10); stroke: var(--highlight); stroke-width: 12;
+    stroke-linejoin: round; stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: draw 1.7s cubic-bezier(.6, 0, .2, 1) backwards, tint .7s ease backwards; }
+  .scene .mark { fill: none; stroke: var(--highlight); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; animation: draw .8s ease backwards; }
+  .scene .p1 { animation-delay: .35s, 1.75s; }
+  .scene .p2 { animation-delay: 1.05s, 2.45s; }
+  .scene .p3 { animation-delay: 1.75s, 3.05s; }
+  .scene .m1 { animation-delay: 1.9s; }
+  .scene .m2 { animation-delay: 2.6s; }
+  /* Shown complete by default; the animation only plays in from hidden. */
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes tint { from { fill-opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .scene .piece, .scene .mark { animation: none; }
+  }
+
+  /* Three facts */
+  .facts { border-top: 1px solid var(--divider); padding: clamp(36px, 5vw, 60px) 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .facts h2 { margin: 0 0 8px; color: var(--title); font-weight: 700; font-size: 1.24rem; letter-spacing: -0.012em; }
+  .facts p { margin: 0; font-size: 1rem; text-wrap: pretty; }
+
+  footer { border-top: 1px solid var(--divider); padding: 22px 0 40px; font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero .art { order: -1; max-width: 520px; margin: 0 auto; width: 100%; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 460px) {
+    .lockup { font-size: 19px; gap: 10px; }
+    .lockup img { width: 42px; }
+    .notify .row { flex-direction: column; }
+    .btn { width: 100%; }
+  }
+  @media (max-width: 360px) {
+    .lockup { font-size: 17px; gap: 8px; }
+    .lockup img { width: 36px; }
+    .pill { font-size: 12.5px; padding: 7px 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="lockup" href="./" aria-label="Spatial Table">
+      <img src="assets/mark.png" srcset="assets/mark.png 1x, assets/mark@2x.png 2x, assets/mark@3x.png 3x"
+           alt="" width="50" height="39">
+      <span>Spatial Table</span>
+    </a>
+    <span class="pill">Coming soon</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="copy">
+      <h1>Digital patterns, projected onto your <span class="hl">cutting table</span>.</h1>
+      <p class="lede">Spatial Table takes DXF and SVG patterns out of your CAD software and lays them on the real table at full scale, so you can position every piece and cut right where the fabric is.</p>
+
+      <form class="notify" id="notify" method="post" hidden>
+        <label for="email">Get an email when it launches</label>
+        <div class="row">
+          <input type="email" id="email" name="email" placeholder="you@studio.com" autocomplete="email" required>
+          <button class="btn" type="submit">Notify me</button>
+        </div>
+        <p class="status" id="notify-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="platform">Coming soon for Apple Vision&nbsp;Pro.</p>
+    </div>
+
+    <div class="art">
+      <!-- The logo's own slab, with a fine grid and three pattern pieces lying on it.
+           Everything inside the matrix group is drawn on a flat 1000 × 1000 table. -->
+      <svg class="scene" viewBox="-20 -10 1273 1010" role="img"
+           aria-label="A cutting table with sewing pattern pieces outlined on its surface">
+        <defs>
+          <clipPath id="top"><rect width="1000" height="1000" rx="140"/></clipPath>
+          <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+        </defs>
+        <ellipse cx="616.5" cy="905" rx="470" ry="46" fill="#000" opacity=".13" filter="url(#soft)"/>
+        <g transform="translate(0 67)">
+          <rect width="1000" height="1000" rx="140" transform="matrix(.6656 .474 -.6656 .474 616.5 -35.5)"
+                fill="#6A6B6F" stroke="#1D1D1F" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </g>
+        <path d="M5.5 438.5v67h1222v-67z" fill="#6A6B6F"/>
+        <path d="M5.5 438.5v67M1227.5 438.5v67" fill="none" stroke="#1D1D1F" stroke-width="2"/>
+        <g transform="matrix(.6656 .474 -.6656 .474 616.5 -35.5)">
+          <rect width="1000" height="1000" rx="140" fill="#EDEDEF"/>
+          <path clip-path="url(#top)" fill="none" stroke="#547CEE" stroke-opacity=".3" stroke-width="3"
+                d="M100 0v1000M200 0v1000M300 0v1000M400 0v1000M500 0v1000M600 0v1000M700 0v1000M800 0v1000M900 0v1000M0 100h1000M0 200h1000M0 300h1000M0 400h1000M0 500h1000M0 600h1000M0 700h1000M0 800h1000M0 900h1000"/>
+          <rect width="1000" height="1000" rx="140" fill="none" stroke="#1D1D1F" stroke-width="2"
+                vector-effect="non-scaling-stroke"/>
+
+          <!-- sleeve -->
+          <path class="piece p1" pathLength="1"
+                d="M120 430C165 300 225 185 330 185S495 300 540 430L478 830H182Z"/>
+          <path class="mark m1" pathLength="1" d="M330 330V700M312 356l18-26 18 26M312 674l18 26 18-26"/>
+          <!-- bodice front -->
+          <path class="piece p2" pathLength="1"
+                d="M600 235C610 185 650 155 702 145L842 184C818 252 828 312 902 342L886 566H600Z"/>
+          <path class="mark m2" pathLength="1" d="M690 300V490M674 322l16-22 16 22M674 468l16 22 16-22"/>
+          <!-- pocket -->
+          <path class="piece p3" pathLength="1"
+                d="M632 650H868V772Q868 816 824 816H676Q632 816 632 772Z"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="What Spatial Table does">
+    <div>
+      <h2>True to <span class="hl">scale</span></h2>
+      <p>Pieces appear at their real dimensions, read from the units in your file, with a test square you can check against a ruler before you cut.</p>
+    </div>
+    <div>
+      <h2>Your table, <span class="hl">mapped</span></h2>
+      <p>Set up any right-angled cutting table: tape printed markers to its corners, touch them with a stylus, or pick a surface the headset already sees.</p>
+    </div>
+    <div>
+      <h2>Made for the <span class="hl">cutting room</span></h2>
+      <p>Bring in garment-CAD DXF or SVG, then move, rotate and lock each piece on the table until the layout is ready to cut.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Spatial Table</span>
+    <span>Apple Vision Pro is a trademark of Apple Inc.</span>
+  </div>
+</footer>
+
+<script>
+  // Paste a form endpoint here to switch the email sign-up on. It receives a
+  // POST with one field, "email". Left empty, the form stays hidden.
+  const SIGNUP_ENDPOINT = "";
+
+  (function () {
+    const form = document.getElementById("notify");
+    if (!form || !SIGNUP_ENDPOINT) return;
+    const status = document.getElementById("notify-status");
+    const button = form.querySelector("button");
+    form.action = SIGNUP_ENDPOINT;
+    form.hidden = false;
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      status.dataset.state = "";
+      status.textContent = "Sending…";
+      try {
+        const response = await fetch(SIGNUP_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        form.reset();
+        status.dataset.state = "ok";
+        status.textContent = "You're on the list. We'll email you at launch.";
+      } catch (error) {
+        status.dataset.state = "error";
+        status.textContent = "That didn't go through. Please try again in a moment.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  })();
+</script>
+</body>
+</html>
